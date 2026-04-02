@@ -85,25 +85,21 @@ const getUserById = async (req, res, next) => {
 const updateUser = async (req, res, next) => {
   try {
     const { id } = req.params;
-    const { books, ...otherData } = req.body;
-    const userUpdate = await User.findByIdAndUpdate(id, otherData, {
+    const { books, role, ...otherData } = req.body;
+    const update = { $set: otherData };
+    if (books && Array.isArray(books) && books.length > 0) {
+      update.$addToSet = { books: { $each: books } };
+    }
+
+    const finalUser = await User.findByIdAndUpdate(id, update, {
       new: true,
       runValidators: true,
-    }).select("-password");
+    }).select("-password").populate("books");
 
-    if (!userUpdate) {
+    if (!finalUser) {
       return res.status(404).json({ error: "Usuario no encontrado." });
     }
 
-    if (books && Array.isArray(books) && books.length > 0) {
-      await User.findByIdAndUpdate(id, {
-        $addToSet: { books: { $each: books } },
-      });
-    }
-
-    const finalUser = await User.findById(id)
-      .select("-password")
-      .populate("books");
     return res.status(200).json(finalUser);
   } catch (error) {
     console.error("Error al actualizar el usuario:", error);
