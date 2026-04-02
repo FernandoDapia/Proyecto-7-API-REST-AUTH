@@ -24,12 +24,10 @@ const register = async (req, res, next) => {
       .status(201)
       .json({ message: "Usuario registrado correctamente" });
   } catch (error) {
-    console.error("Error al registrar el usuario:", error);
-    return res
-      .status(400)
-      .json({
-        error: "No se pudo registrar el usuario. Revisa los datos enviados.",
-      });
+    return res.status(400).json({
+      message: "No se pudo registrar el usuario. Revisa los datos enviados.",
+      error: error.message,
+    });
   }
 };
 
@@ -56,10 +54,10 @@ const login = async (req, res, next) => {
       },
     });
   } catch (error) {
-    console.error("Error al iniciar sesión:", error);
-    return res
-      .status(400)
-      .json({ error: "No se pudo iniciar sesión. Inténtalo más tarde." });
+    return res.status(400).json({
+      message: "No se pudo iniciar sesión. Inténtalo más tarde.",
+      error: error.message,
+    });
   }
 };
 
@@ -68,12 +66,10 @@ const getUsers = async (req, res, next) => {
     const users = await User.find().select("-password");
     return res.status(200).json(users);
   } catch (error) {
-    console.error("Error al obtener usuarios:", error);
-    return res
-      .status(500)
-      .json({
-        error: "No se pudieron obtener los usuarios. Inténtalo más tarde.",
-      });
+    return res.status(500).json({
+      message: "No se pudieron obtener los usuarios. Inténtalo más tarde.",
+      error: error.message,
+    });
   }
 };
 
@@ -86,10 +82,10 @@ const getUserById = async (req, res, next) => {
     }
     return res.status(200).json(user);
   } catch (error) {
-    console.error("Error al obtener el usuario:", error);
-    return res
-      .status(500)
-      .json({ error: "No se pudo obtener el usuario. Inténtalo más tarde." });
+    return res.status(500).json({
+      message: "No se pudo obtener el usuario. Inténtalo más tarde.",
+      error: error.message,
+    });
   }
 };
 
@@ -115,12 +111,10 @@ const updateUser = async (req, res, next) => {
 
     return res.status(200).json(finalUser);
   } catch (error) {
-    console.error("Error al actualizar el usuario:", error);
-    return res
-      .status(400)
-      .json({
-        error: "No se pudo actualizar el usuario. Revisa los datos enviados.",
-      });
+    return res.status(400).json({
+      message: "No se pudo actualizar el usuario. Revisa los datos enviados.",
+      error: error.message,
+    });
   }
 };
 
@@ -145,10 +139,10 @@ const deleteUser = async (req, res, next) => {
       .status(200)
       .json({ message: "Usuario eliminado correctamente." });
   } catch (error) {
-    console.error("Error al eliminar el usuario:", error);
-    return res
-      .status(500)
-      .json({ error: "No se pudo eliminar el usuario. Inténtalo más tarde." });
+    return res.status(500).json({
+      message: "No se pudo eliminar el usuario. Inténtalo más tarde.",
+      error: error.message,
+    });
   }
 };
 
