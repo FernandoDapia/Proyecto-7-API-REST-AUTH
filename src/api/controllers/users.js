@@ -20,13 +20,16 @@ const register = async (req, res, next) => {
     });
 
     const userSaved = await newUser.save();
-    userSaved.password = null;
     return res
       .status(201)
-      .json({ userSaved: "Usuario registrado correctamente" });
+      .json({ message: "Usuario registrado correctamente" });
   } catch (error) {
     console.error("Error al registrar el usuario:", error);
-    return res.status(400).json({ error: "No se pudo registrar el usuario. Revisa los datos enviados." });
+    return res
+      .status(400)
+      .json({
+        error: "No se pudo registrar el usuario. Revisa los datos enviados.",
+      });
   }
 };
 
@@ -54,7 +57,9 @@ const login = async (req, res, next) => {
     });
   } catch (error) {
     console.error("Error al iniciar sesión:", error);
-    return res.status(400).json({ error: "No se pudo iniciar sesión. Inténtalo más tarde." });
+    return res
+      .status(400)
+      .json({ error: "No se pudo iniciar sesión. Inténtalo más tarde." });
   }
 };
 
@@ -64,7 +69,11 @@ const getUsers = async (req, res, next) => {
     return res.status(200).json(users);
   } catch (error) {
     console.error("Error al obtener usuarios:", error);
-    return res.status(500).json({ error: "No se pudieron obtener los usuarios. Inténtalo más tarde." });
+    return res
+      .status(500)
+      .json({
+        error: "No se pudieron obtener los usuarios. Inténtalo más tarde.",
+      });
   }
 };
 
@@ -78,7 +87,9 @@ const getUserById = async (req, res, next) => {
     return res.status(200).json(user);
   } catch (error) {
     console.error("Error al obtener el usuario:", error);
-    return res.status(500).json({ error: "No se pudo obtener el usuario. Inténtalo más tarde." });
+    return res
+      .status(500)
+      .json({ error: "No se pudo obtener el usuario. Inténtalo más tarde." });
   }
 };
 
@@ -94,7 +105,9 @@ const updateUser = async (req, res, next) => {
     const finalUser = await User.findByIdAndUpdate(id, update, {
       new: true,
       runValidators: true,
-    }).select("-password").populate("books");
+    })
+      .select("-password")
+      .populate("books");
 
     if (!finalUser) {
       return res.status(404).json({ error: "Usuario no encontrado." });
@@ -103,7 +116,11 @@ const updateUser = async (req, res, next) => {
     return res.status(200).json(finalUser);
   } catch (error) {
     console.error("Error al actualizar el usuario:", error);
-    return res.status(400).json({ error: "No se pudo actualizar el usuario. Revisa los datos enviados." });
+    return res
+      .status(400)
+      .json({
+        error: "No se pudo actualizar el usuario. Revisa los datos enviados.",
+      });
   }
 };
 
@@ -124,10 +141,14 @@ const deleteUser = async (req, res, next) => {
     if (!userDeleted) {
       return res.status(404).json({ error: "Usuario no encontrado." });
     }
-    return res.status(200).json({ message: "Usuario eliminado correctamente." });
+    return res
+      .status(200)
+      .json({ message: "Usuario eliminado correctamente." });
   } catch (error) {
     console.error("Error al eliminar el usuario:", error);
-    return res.status(500).json({ error: "No se pudo eliminar el usuario. Inténtalo más tarde." });
+    return res
+      .status(500)
+      .json({ error: "No se pudo eliminar el usuario. Inténtalo más tarde." });
   }
 };
 
