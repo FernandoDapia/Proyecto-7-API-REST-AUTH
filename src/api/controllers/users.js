@@ -94,6 +94,10 @@ const updateUser = async (req, res, next) => {
     const { id } = req.params;
     const { books, role, ...otherData } = req.body;
     const update = { $set: otherData };
+
+    if (password) {
+      update.$set.password = await bcrypt.hash(password, 10);
+    }
     if (books && Array.isArray(books) && books.length > 0) {
       update.$addToSet = { books: { $each: books } };
     }
